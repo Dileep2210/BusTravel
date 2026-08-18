@@ -1,0 +1,151 @@
+.seat-map {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.seat-map.two-deck {
+  justify-content: space-between;
+}
+
+.seat-deck {
+  background: #fbfcfe;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.2rem 1.6rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.deck-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+
+.driver-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1.5px dashed var(--card-border);
+}
+
+.wheel-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.seat-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.aisle-gap {
+  width: 1.4rem;
+}
+
+.seat {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border);
+  background: #fff;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+}
+
+.seat svg {
+  width: 20px;
+  height: 20px;
+}
+
+.seat-label {
+  display: none;
+}
+
+.seat-berth {
+  width: 58px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.seat-berth svg {
+  width: 26px;
+  height: 16px;
+}
+
+.seat-available:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255, 106, 61, 0.18);
+}
+
+.seat-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(255, 106, 61, 0.35);
+}
+
+.seat-booked {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(16, 22, 42, 0.06),
+    rgba(16, 22, 42, 0.06) 4px,
+    rgba(16, 22, 42, 0.1) 4px,
+    rgba(16, 22, 42, 0.1) 8px
+  );
+  border-color: transparent;
+  color: rgba(16, 22, 42, 0.28);
+  cursor: not-allowed;
+}
+
+.seat:disabled:not(.seat-booked) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .seat {
+    width: 36px;
+    height: 36px;
+  }
+
+  .seat-berth {
+    width: 48px;
+    height: 32px;
+  }
+
+  .seat-map.two-deck {
+    flex-direction: column;
+  }
+}

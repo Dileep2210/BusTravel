@@ -1,0 +1,39 @@
+.ambient-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-cloud {
+  position: absolute;
+  left: -20%;
+  aspect-ratio: 140 / 60;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 60'%3E%3Cellipse cx='40' cy='38' rx='35' ry='20' fill='%2394aade'/%3E%3Cellipse cx='80' cy='28' rx='45' ry='26' fill='%2394aade'/%3E%3Cellipse cx='110' cy='40' rx='30' ry='16' fill='%2394aade'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--peak-opacity, 0.3);
+  }
+  92% {
+    opacity: var(--peak-opacity, 0.3);
+  }
+  100% {
+    transform: translateX(140vw);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-sky {
+    display: none;
+  }
+}

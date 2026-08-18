@@ -1,0 +1,63 @@
+.road-divider {
+  position: relative;
+  height: 84px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b2540, #10162a);
+}
+
+.road-divider-lines {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 200%;
+  height: 5px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.7) 0 36px, transparent 36px 72px);
+  animation: dividerScroll 1s linear infinite;
+}
+
+@keyframes dividerScroll {
+  from {
+    transform: translate(0, -50%);
+  }
+  to {
+    transform: translate(-72px, -50%);
+  }
+}
+
+.road-divider-vehicle {
+  position: absolute;
+  left: -20%;
+}
+
+.road-divider-vehicle svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.road-divider-car {
+  width: 60px;
+  bottom: 40%;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.road-divider-bus {
+  width: 100px;
+  bottom: 8%;
+  z-index: 2;
+}
+
+@media (max-width: 600px) {
+  .road-divider {
+    height: 64px;
+  }
+  .road-divider-bus {
+    width: 76px;
+  }
+  .road-divider-car {
+    width: 46px;
+  }
+}

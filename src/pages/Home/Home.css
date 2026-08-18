@@ -1,0 +1,76 @@
+.hero {
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  /* Anchor from the top rather than vertically centering: percentage
+     padding resolves against the container's *width* even for
+     top/bottom (per spec), so it can't reliably be used to keep this
+     clear of the road strip below. Flex-start + a fixed offset that
+     clears the floating header is simple and predictable instead. */
+  align-items: flex-start;
+  padding-top: 9rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-copy {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  pointer-events: auto;
+}
+
+.hero-copy .pill-tag {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: fit-content;
+  backdrop-filter: blur(6px);
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+  line-height: 1.06;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(16, 22, 42, 0.3);
+}
+
+.hero-title .accent {
+  color: var(--accent-yellow);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 470px;
+  text-shadow: 0 2px 12px rgba(16, 22, 42, 0.25);
+}
+
+.hero-search {
+  position: relative;
+  margin-top: -4.5rem;
+  z-index: 6;
+}
+
+@media (max-width: 900px) {
+  .hero-overlay {
+    padding-top: 8rem;
+  }
+
+  .hero-search {
+    margin-top: -3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-search {
+    margin-top: -2.2rem;
+  }
+}
